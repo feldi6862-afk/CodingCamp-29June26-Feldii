@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Timer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-light">
+
+  <header class="app-header">
+    <h1 class="app-title">Aura Timer</h1>
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <main class="dashboard">
+
+    <!-- Greeting Widget -->
+    <section id="greeting-widget" class="widget" aria-labelledby="greeting-heading">
+      <h2 id="greeting-heading" class="widget-title">Greeting</h2>
+      <div id="clock" class="clock" aria-live="polite" aria-atomic="true">00:00:00</div>
+      <div id="date" class="date"></div>
+      <div id="greeting" class="greeting"></div>
+      <form id="name-form" class="name-form" novalidate>
+        <label for="name-input">Your name:</label>
+        <input
+          type="text"
+          id="name-input"
+          class="name-input"
+          placeholder="Enter your name"
+          maxlength="100"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary">Save</button>
+        <span id="name-error" class="error-msg" role="alert" aria-live="polite"></span>
+      </form>
+    </section>
+
+    <!-- Timer Widget -->
+    <section id="timer-widget" class="widget" aria-labelledby="timer-heading">
+      <h2 id="timer-heading" class="widget-title">Focus Timer</h2>
+      <div id="timer-display" class="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
+      <div id="timer-alert" class="timer-alert" role="alert" aria-live="assertive" hidden>
+        ⏰ Session complete!
+      </div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn btn-primary">Start</button>
+        <button id="timer-stop"  class="btn btn-secondary" disabled>Stop</button>
+        <button id="timer-reset" class="btn btn-secondary">Reset</button>
+      </div>
+      <form id="duration-form" class="duration-form" novalidate>
+        <label for="duration-input">Duration (minutes):</label>
+        <input
+          type="number"
+          id="duration-input"
+          class="duration-input"
+          min="1"
+          max="120"
+          value="25"
+        >
+        <button type="submit" class="btn btn-secondary">Set</button>
+        <span id="duration-error" class="error-msg" role="alert" aria-live="polite"></span>
+      </form>
+      <audio id="timer-audio" src="audio/alert.mp3" preload="auto"></audio>
+    </section>
+
+    <!-- To-Do Widget -->
+    <section id="todo-widget" class="widget" aria-labelledby="todo-heading">
+      <h2 id="todo-heading" class="widget-title">To-Do</h2>
+      <form id="todo-form" class="todo-form" novalidate>
+        <label for="todo-input" class="sr-only">New task</label>
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="Add a new task…"
+          maxlength="250"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary">Add</button>
+        <span id="todo-error" class="error-msg" role="alert" aria-live="polite"></span>
+      </form>
+      <div class="sort-controls">
+        <label for="sort-select">Sort:</label>
+        <select id="sort-select" class="sort-select">
+          <option value="">Insertion order</option>
+          <option value="Alphabetical (A–Z)">Alphabetical (A–Z)</option>
+          <option value="Status (incomplete first)">Status (incomplete first)</option>
+        </select>
+      </div>
+      <ul id="todo-list" class="todo-list" aria-label="Task list"></ul>
+    </section>
+
+    <!-- Quick Links Widget -->
+    <section id="quicklinks-widget" class="widget" aria-labelledby="quicklinks-heading">
+      <h2 id="quicklinks-heading" class="widget-title">Quick Links</h2>
+      <form id="quicklinks-form" class="quicklinks-form" novalidate>
+        <label for="link-label-input" class="sr-only">Link label</label>
+        <input
+          type="text"
+          id="link-label-input"
+          class="link-label-input"
+          placeholder="Label (e.g. GitHub)"
+          maxlength="100"
+          autocomplete="off"
+        >
+        <label for="link-url-input" class="sr-only">Link URL</label>
+        <input
+          type="url"
+          id="link-url-input"
+          class="link-url-input"
+          placeholder="https://example.com"
+          maxlength="2048"
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary">Add</button>
+        <span id="quicklinks-error" class="error-msg" role="alert" aria-live="polite"></span>
+      </form>
+      <div id="quicklinks-list" class="quicklinks-list" aria-label="Quick links panel"></div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
